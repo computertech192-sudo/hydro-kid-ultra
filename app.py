@@ -24,7 +24,7 @@ TEMPLATE_DIR = (
 app = Flask(__name__, template_folder=TEMPLATE_DIR)
 app.secret_key = os.environ.get("HYDROKID_SECRET", "hydrokid-ultra-dev-secret-change-me")
 
-DB_PATH = os.path.join(BASE_DIR, "hydrokid.db")
+DB_PATH = "/tmp/hydrokid.db" if os.environ.get("VERCEL") else os.path.join(BASE_DIR, "hydrokid.db")
 
 WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
@@ -501,43 +501,8 @@ def api_settings():
     return jsonify(load_state_bundle(uid))
 
 
+init_db()
+
 if __name__ == "__main__":
     init_db()
     app.run(host="0.0.0.0", port=5000, debug=True)
-@app.route("/analytics")
-@app.route("/analytics.html")
-def analytics():
-    return send_from_directory(BASE_DIR, "analytics.html")
-
-@app.route("/settings")
-@app.route("/settings.html")
-def settings():
-    return send_from_directory(BASE_DIR, "settings.html")
-
-@app.route("/login")
-@app.route("/login.html")
-def login():
-    return send_from_directory(BASE_DIR, "login.html")
-
-@app.route("/logout")
-def logout():
-    return redirect("/login")
-
-@app.route("/analytics")
-@app.route("/analytics.html")
-def analytics():
-    return send_from_directory(BASE_DIR, "analytics.html")
-
-@app.route("/settings")
-@app.route("/settings.html")
-def settings():
-    return send_from_directory(BASE_DIR, "settings.html")
-
-@app.route("/login")
-@app.route("/login.html")
-def login():
-    return send_from_directory(BASE_DIR, "login.html")
-
-@app.route("/logout")
-def logout():
-    return redirect("/login")

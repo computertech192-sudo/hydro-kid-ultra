@@ -1,0 +1,418 @@
+[33mcommit 3e3a576202e96458e8afceb7748d9715c049c152[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: computertecher <computertech192@gmail.com>
+Date:   Sun Dec 6 13:35:56 2026 +0530
+
+    Fix Vercel build and Flask imports
+
+[1mdiff --git a/HydroKid_Ultra/analytics.html b/HydroKid_Ultra/analytics.html[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e38ac65[m
+[1m--- /dev/null[m
+[1m+++ b/HydroKid_Ultra/analytics.html[m
+[36m@@ -0,0 +1,262 @@[m
+[32m+[m[32m<!DOCTYPE html>[m
+[32m+[m[32m<html lang="en">[m
+[32m+[m[32m<head>[m
+[32m+[m[32m  <meta charset="UTF-8" />[m
+[32m+[m[32m  <meta name="viewport" content="width=device-width, initial-scale=1.0" />[m
+[32m+[m[32m  <title>HydroKid Ultra • Analytics</title>[m
+[32m+[m[32m  <style>[m
+[32m+[m[32m    :root {[m
+[32m+[m[32m      --bg-left: #071929;[m
+[32m+[m[32m      --bg-mid: #0a1220;[m
+[32m+[m[32m      --bg-right: #060b14;[m
+[32m+[m[32m      --subpanel: #0e1623;[m
+[32m+[m[32m      --border: rgba(148, 163, 184, 0.14);[m
+[32m+[m[32m      --cyan: #4cd4f7;[m
+[32m+[m[32m      --mint: #34d399;[m
+[32m+[m[32m      --indigo: #818cf8;[m
+[32m+[m[32m      --amber: #f59e0b;[m
+[32m+[m[32m      --text: #f1f5f9;[m
+[32m+[m[32m      --muted: #8b9bb4;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    * { box-sizing: border-box; }[m
+[32m+[m[32m    body {[m
+[32m+[m[32m      margin: 0;[m
+[32m+[m[32m      min-height: 100vh;[m
+[32m+[m[32m      display: grid;[m
+[32m+[m[32m      place-items: center;[m
+[32m+[m[32m      padding: 24px;[m
+[32m+[m[32m      font-family: "Segoe UI", Inter, system-ui, sans-serif;[m
+[32m+[m[32m      color: var(--text);[m
+[32m+[m[32m      background:[m
+[32m+[m[32m        radial-gradient(circle at 12% 28%, rgba(34, 150, 200, 0.22), transparent 44%),[m
+[32m+[m[32m        linear-gradient(125deg, var(--bg-left), var(--bg-mid) 52%, var(--bg-right));[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .dashboard-shell {[m
+[32m+[m[32m      width: 100%;[m
+[32m+[m[32m      max-width: 960px;[m
+[32m+[m[32m      background: linear-gradient(180deg, rgba(19, 29, 44, 0.94), rgba(14, 22, 35, 0.96));[m
+[32m+[m[32m      border: 1px solid rgba(148, 163, 184, 0.16);[m
+[32m+[m[32m      border-radius: 26px;[m
+[32m+[m[32m      padding: 26px 28px 28px;[m
+[32m+[m[32m      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .header {[m
+[32m+[m[32m      display: flex;[m
+[32m+[m[32m      flex-wrap: wrap;[m
+[32m+[m[32m      align-items: center;[m
+[32m+[m[32m      justify-content: space-between;[m
+[32m+[m[32m      gap: 16px;[m
+[32m+[m[32m      margin-bottom: 20px;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .brand { display: flex; align-items: center; gap: 14px; }[m
+[32m+[m[32m    .logo-badge {[m
+[32m+[m[32m      width: 46px; height: 46px; border-radius: 13px;[m
+[32m+[m[32m      background: linear-gradient(135deg, #4ad4f7, #818cf8);[m
+[32m+[m[32m      color: #061322; font-weight: 900; font-size: 18px;[m
+[32m+[m[32m      display: grid; place-items: center;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .brand-title { margin: 0; font-size: 21px; font-weight: 800; }[m
+[32m+[m[32m    .brand-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }[m
+[32m+[m[32m    .nav-bar {[m
+[32m+[m[32m      display: flex; align-items: center; gap: 6px;[m
+[32m+[m[32m      background: rgba(11, 18, 29, 0.85); border: 1px solid var(--border);[m
+[32m+[m[32m      padding: 5px; border-radius: 14px;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .nav-pill {[m
+[32m+[m[32m      padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;[m
+[32m+[m[32m      color: #cbd5e1; text-decoration: none; border: 1px solid transparent;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .nav-pill:hover { color: #fff; border-color: rgba(148, 163, 184, 0.35); }[m
+[32m+[m[32m    .nav-pill.active {[m
+[32m+[m[32m      background: linear-gradient(135deg, #4cd4f7, #38bdf8);[m
+[32m+[m[32m      color: #051320; font-weight: 800;[m
+[32m+[m[32m      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .nav-pill.logout { color: #94a3b8; font-size: 12.5px; }[m
+[32m+[m[32m    .summary-row {[m
+[32m+[m[32m      display: grid;[m
+[32m+[m[32m      grid-template-columns: repeat(3, minmax(0, 1fr));[m
+[32m+[m[32m      gap: 14px;[m
+[32m+[m[32m      margin-bottom: 18px;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .panel {[m
+[32m+[m[32m      background: var(--subpanel);[m
+[32m+[m[32m      border: 1px solid var(--border);[m
+[32m+[m[32m      border-radius: 18px;[m
+[32m+[m[32m      padding: 18px 20px;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .stat-label { font-size: 11px; font-weight: 800; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }[m
+[32m+[m[32m    .stat-val { font-size: 24px; font-weight: 900; margin-top: 6px; }[m
+[32m+[m[32m    .analytics-grid {[m
+[32m+[m[32m      display: grid;[m
+[32m+[m[32m      grid-template-columns: 1.25fr 1fr;[m
+[32m+[m[32m      gap: 16px;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .bars-wrap {[m
+[32m+[m[32m      display: grid;[m
+[32m+[m[32m      grid-template-columns: repeat(7, 1fr);[m
+[32m+[m[32m      align-items: end;[m
+[32m+[m[32m      gap: 10px;[m
+[32m+[m[32m      height: 190px;[m
+[32m+[m[32m      padding-top: 18px;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .bar-col {[m
+[32m+[m[32m      display: flex;[m
+[32m+[m[32m      flex-direction: column;[m
+[32m+[m[32m      align-items: center;[m
+[32m+[m[32m      height: 100%;[m
+[32m+[m[32m      justify-content: flex-end;[m
+[32m+[m[32m      gap: 6px;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .bar-track {[m
+[32m+[m[32m      width: 100%;[m
+[32m+[m[32m      max-width: 34px;[m
+[32m+[m[32m      height: 135px;[m
+[32m+[m[32m      border-radius: 10px;[m
+[32m+[m[32m      background: rgba(15, 23, 42, 0.9);[m
+[32m+[m[32m      border: 1px solid rgba(148, 163, 184, 0.12);[m
+[32m+[m[32m      display: flex;[m
+[32m+[m[32m      align-items: flex-end;[m
+[32m+[m[32m      overflow: hidden;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .bar-fill {[m
+[32m+[m[32m      width: 100%;[m
+[32m+[m[32m      height: 0%;[m
+[32m+[m[32m      border-radius: 9px 9px 0 0;[m
+[32m+[m[32m      background: linear-gradient(180deg, var(--cyan), var(--mint));[m
+[32m+[m[32m      transition: height 0.35s ease;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .bar-day { font-size: 11.5px; font-weight: 700; color: var(--muted); }[m
+[32m+[m[32m    .bar-ml { font-size: 11px; font-weight: 700; color: #cbd5e1; }[m
+[32m+[m[32m    .log-list {[m
+[32m+[m[32m      list-style: none; padding: 0; margin: 12px 0 0;[m
+[32m+[m[32m      max-height: 215px; overflow-y: auto; display: grid; gap: 8px;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .log-item {[m
+[32m+[m[32m      padding: 10px 12px; border-radius: 12px;[m
+[32m+[m[32m      background: rgba(15, 23, 42, 0.72);[m
+[32m+[m[32m      border: 1px solid rgba(148, 163, 184, 0.12);[m
+[32m+[m[32m      font-size: 12.5px; display: flex; justify-content: space-between; gap: 10px;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    .tag {[m
+[32m+[m[32m      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;[m
+[32m+[m[32m      background: rgba(76, 212, 247, 0.15); color: var(--cyan); margin-right: 6px;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    @media (max-width: 820px) {[m
+[32m+[m[32m      .summary-row, .analytics-grid { grid-template-columns: 1fr; }[m
+[32m+[m[32m    }[m
+[32m+[m[32m  </style>[m
+[32m+[m[32m</head>[m
+[32m+[m[32m<body>[m
+[32m+[m[32m  <main class="dashboard-shell">[m
+[32m+[m[32m    <header class="header">[m
+[32m+[m[32m      <div class="brand">[m
+[32m+[m[32m        <div class="logo-badge">H+</div>[m
+[32m+[m[32m        <div>[m
+[32m+[m[32m          <h1 class="brand-title">HydroKid Ultra</h1>[m
+[32m+[m[32m          <p class="brand-sub">Smart Load-Cell Hydration Coaster • ESP32 + HX711</p>[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m      </div>[m
+[32m+[m
+[32m+[m[32m      <nav class="nav-bar">[m
+[32m+[m[32m        <a class="nav-pill" href="/">Dashboard</a>[m
+[32m+[m[32m        <a class="nav-pill active" href="/analytics">Analytics</a>[m
+[32m+[m[32m        <a class="nav-pill" href="/settings">Settings</a>[m
+[32m+[m[32m        <a class="nav-pill logout" href="/logout" id="logoutLink">Sign Out</a>[m
+[32m+[m[32m      </nav>[m
+[32m+[m[32m    </header>[m
+[32m+[m
+[32m+[m[32m    <section class="summary-row">[m
+[32m+[m[32m      <div class="panel">[m
+[32m+[m[32m        <div class="stat-label">Weekly Total Intake</div>[m
+[32m+[m[32m        <div class="stat-val" style="color:var(--cyan);" id="weeklyTotal">0 ml</div>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m      <div class="panel">[m
+[32m+[m[32m        <div class="stat-label">Daily Average</div>[m
+[32m+[m[32m        <div class="stat-val" style="color:var(--mint);" id="weeklyAvg">0 ml</div>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m      <div class="panel">[m
+[32m+[m[32m        <div class="stat-label">Goal Completion</div>[m
+[32m+[m[32m        <div class="stat-val" style="color:var(--indigo);" id="goalRate">0%</div>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m    </section>[m
+[32m+[m
+[32m+[m[32m    <section class="analytics-grid">[m
+[32m+[m[32m      <div class="panel">[m
+[32m+[m[32m        <div class="stat-label">7-Day Hydration Breakdown (ml)</div>[m
+[32m+[m[32m        <div class="bars-wrap" id="barsWrap"></div>[m
+[32m+[m[32m      </div>[m
+[32m+[m
+[32m+[m[32m      <div class="panel">[m
+[32m+[m[32m        <div class="stat-label">Telemetry &amp; Sip Event Log</div>[m
+[32m+[m[32m        <ul class="log-list" id="logList">[m
+[32m+[m[32m          <li class="log-item"><span>Loading event log…</span></li>[m
+[32m+[m[32m        </ul>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m    </section>[m
+[32m+[m[32m  </main>[m
+[32m+[m
+[32m+[m[32m  <script>[m
+[32m+[m[32m    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];[m
+[32m+[m
+[32m+[m[32m    function renderAnalytics(data) {[m
+[32m+[m[32m      if (!data) return;[m
+[32m+[m[32m      if (data.user && data.user.full_name) {[m
+[32m+[m[32m        document.getElementById("logoutLink").textContent = `Sign Out (${data.user.full_name.split(" ")[0]})`;[m
+[32m+[m[32m      }[m
+[32m+[m
+[32m+[m[32m      const weekly = data.weekly || {};[m
+[32m+[m[32m      const goal = Math.max(200, Number(data.daily_goal_ml || 1500));[m
+[32m+[m[32m      const vals = DAYS.map(d => Number(weekly[d] || 0));[m
+[32m+[m[32m      const total = vals.reduce((a, b) => a + b, 0);[m
+[32m+[m[32m      const avg = Math.round(total / 7);[m
+[32m+[m[32m      const maxVal = Math.max(goal, ...vals, 500);[m
+[32m+[m
+[32m+[m[32m      document.getElementById("weeklyTotal").textContent = `${Math.round(total)} ml`;[m
+[32m+[m[32m      document.getElementById("weeklyAvg").textContent = `${avg} ml`;[m
+[32m+[m[32m      document.getElementById("goalRate").textContent = `${Math.min(100, Math.round((avg / goal) * 100))}%`;[m
+[32m+[m
+[32m+[m[32m      document.getElementById("barsWrap").innerHTML = DAYS.map((day, idx) => {[m
+[32m+[m[32m        const v = vals[idx];[m
+[32m+[m[32m        const pct = Math.min(100, Math.round((v / maxVal) * 100));[m
+[32m+[m[32m        return `[m
+[32m+[m[32m          <div class="bar-col">[m
+[32m+[m[32m            <span class="bar-ml">${Math.round(v)}</span>[m
+[32m+[m[32m            <div class="bar-track">[m
+[32m+[m[32m              <div class="bar-fill" style="height:${pct}%;"></div>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m            <span class="bar-day">${day}</span>[m
+[32m+[m[32m          </div>[m
+[32m+[m[32m        `;[m
+[32m+[m[32m      }).join("");[m
+[32m+[m
+[32m+[m[32m      const history = Array.isArray(data.history) ? data.history : [];[m
+[32m+[m[32m      const logEl = document.getElementById("logList");[m
+[32m+[m[32m      if (!history.length) {[m
+[32m+[m[32m        logEl.innerHTML = `<li class="log-item"><span>No coaster events logged yet.</span></li>`;[m
+[32m+[m[32m      } else {[m
+[32m+[m[32m        logEl.innerHTML = history.map(item => `[m
+[32m+[m[32m          <li class="log-item">[m
+[32m+[m[32m            <div><span class="tag">${item.event || "EVENT"}</span><span>${item.message || ""}</span></div>[m
+[32m+[m[32m            <span style="color:var(--muted); white-space:nowrap;">${item.time || ""}</span>[m
+[32m+[m[32m          </li>[m
+[32m+[m[32m        `).join("");[m
+[32m+[m[32m      }[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    async function loadAnalytics() {[m
+[32m+[m[32m      const res = await fetch("/api/status");[m
+[32m+[m[32m      if (res.status === 401) {[m
+[32m+[m[32m        window.location.href = "/login";[m
+[32m+[m[32m        return;[m
+[32m+[m[32m      }[m
+[32m+[m[32m      if (res.ok) {[m
+[32m+[m[32m        renderAnalytics(await res.json());[m
+[32m+[m[32m      }[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    loadAnalytics();[m
+[32m+[m[32m    setInterval(loadAnalytics, 4000);[m
+[32m+[m[32m  </script>[m
+[32m+[m[32m</body>[m
+[32m+[m[32m</html>[m
+\ No newline at end of file[m
+[1mdiff --git a/HydroKid_Ultra/app.py b/HydroKid_Ultra/app.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..12c84ab[m
+[1m--- /dev/null[m
+[1m+++ b/HydroKid_Ultra/app.py[m
+[36m@@ -0,0 +1,506 @@[m
+[32m+[m[32mimport json[m
+[32m+[m[32mimport os[m
+[32m+[m[32mimport sqlite3[m
+[32m+[m[32mfrom datetime import datetime[m
+[32m+[m[32mfrom functools import wraps[m
+[32m+[m[32mfrom flask import ([m
+[32m+[m[32m    Flask,[m
+[32m+[m[32m    jsonify,[m
+[32m+[m[32m    redirect,[m
+[32m+[m[32m    render_template,[m
+[32m+[m[32m    request,[m
+[32m+[m[32m    session,[m
+[32m+[m[32m    url_for,[m
+[32m+[m[32m)[m
+[32m+[m[32mfrom werkzeug.security import check_password_hash, generate_password_hash[m
+[32m+[m
+[32m+[m[32mBASE_DIR = os.path.dirname(os.path.abspath(__file__))[m
+[32m+[m[32mTEMPLATE_DIR = ([m
+[32m+[m[32m    os.path.join(BASE_DIR, "templates")[m
+[32m+[m[32m    if os.path.isdir(os.path.join(BASE_DIR, "templates"))[m
+[32m+[m[32m    else BASE_DIR[m
+[32m+[m[32m)[m
+[32m+[m
+[32m+[m[32mapp = Flask(__name__, template_folder=TEMPLATE_DIR)[m
+[32m+[m[32mapp.secret_key = os.environ.get("HYDROKID_SECRET", "hydrokid-ultra-dev-secret-change-me")[m
+[32m+[m
+[32m+[m[32mDB_PATH = os.path.join(BASE_DIR, "hydrokid.db")[m
+[32m+[m
+[32m+[m[32mWEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef get_db():[m
+[32m+[m[32m    conn = sqlite3.connect(DB_PATH)[m
+[32m+[m[32m    conn.row_factory = sqlite3.Row[m
+[32m+[m[32m    return conn[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef now_str():[m
+[32m+[m[32m    return datetime.now().strftime("%H:%M:%S")[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef today_key():[m
+[32m+[m[32m    return WEEKDAYS[datetime.now().weekday()][m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef init_db():[m
+[32m+[m[32m    with get_db() as conn:[m
+[32m+[m[32m        conn.execute([m
+[32m+[m[32m            """[m
+[32m+[m[32m            CREATE TABLE IF NOT EXISTS users ([m
+[32m+[m[32m                id INTEGER PRIMARY KEY AUTOINCREMENT,[m
+[32m+[m[32m                email TEXT UNIQUE NOT NULL,[m
+[32m+[m[32m                password_hash TEXT NOT NULL,[m
+[32m+[m[32m                full_name TEXT NOT NULL,[m
+[32m+[m[32m                role_label TEXT DEFAULT 'Hydration Member',[m
+[32m+[m[32m                age_group TEXT DEFAULT '13-17 yrs',[m
+[32m+[m[32m                daily_goal_ml REAL DEFAULT 1500.0,[m
+[32m+[m[32m                drink_threshold_g REAL DEFAULT 15.0,[m
+[32m+[m[32m                bottle_tare_g REAL DEFAULT 0.0,[m
+[32m+[m[32m                created_at TEXT NOT NULL[m
+[32m+[m[32m            )[m
+[32m+[m[32m            """[m
+[32m+[m[32m        )[m
+[32m+[m[32m        conn.execute([m
+[32m+[m[32m            """[m
+[32m+[m[32m            CREATE TABLE IF NOT EXISTS telemetry_state ([m
+[32m+[m[32m                user_id INTEGER PRIMARY KEY,[m
+[32m+[m[32m                current_weight_g REAL DEFAULT 0.0,[m
+[32m+[m[32m                bottle_present INTEGER DEFAULT 0,[m
+[32m+[m[32m                bottle_baseline_g REAL DEFAULT 0.0,[m
+[32m+[m[32m                total_consumed_ml REAL DEFAULT 0.0,[m
+[32m+[m[32m                sip_count INTEGER DEFAULT 0,[m
+[32m+[m[32m                refill_count INTEGER DEFAULT 0,[m
+[32m+[m[32m                alert_message TEXT,[m
+[32m+[m[32m                last_event_json TEXT,[m
+[32m+[m[32m                history_json TEXT,[m
+[32m+[m[32m                weekly_json TEXT,[m
+[32m+[m[32m                FOREIGN KEY (user_id) REFERENCES users(id)[m
+[32m+[m[32m            )[m
+[32m+[m[32m            """[m
+[32m+[m[32m        )[m
+[32m+[m
+[32m+[m[32m        existing = conn.execute([m
+[32m+[m[32m            "SELECT id FROM users WHERE email = ?", ("demo@hydrokid.app",)[m
+[32m+[m[32m        ).fetchone()[m
+[32m+[m[32m        if not existing:[m
+[32m+[m[32m            cur = conn.execute([m
+[32m+[m[32m                """[m
+[32m+[m[32m                INSERT INTO users ([m
+[32m+[m[32m                    email, password_hash, full_name, role_label, age_group,[m
+[32m+[m[32m                    daily_goal_ml, drink_threshold_g, bottle_tare_g, created_at[m
+[32m+[m[32m                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)[m
+[32m+[m[32m                """,[m
+[32m+[m[32m                ([m
+[32m+[m[32m                    "demo@hydrokid.app",[m
+[32m+[m[32m                    generate_password_hash("hydrokid123"),[m
+[32m+[m[32m                    "Alex Rivera",[m
+[32m+[m[32m                    "Smart Coaster User",[m
+[32m+[m[32m                    "13-17 yrs",[m
+[32m+[m[32m                    1500.0,[m
+[32m+[m[32m                    15.0,[m
+[32m+[m[32m                    0.0,[m
+[32m+[m[32m                    datetime.now().isoformat(timespec="seconds"),[m
+[32m+[m[32m                ),[m
+[32m+[m[32m            )[m
+[32m+[m[32m            uid = cur.lastrowid[m
+[32m+[m[32m            default_weekly = {[m
+[32m+[m[32m                d: ([m
+[32m+[m[32m                    1250.0[m
+[32m+[m[32m                    if d == "Mon"[m
+[32m+[m[32m                    else 1420.0[m
+[32m+[m[32m                    if d == "Tue"[m
+[32m+[m[32m                    else 980.0[m
+[32m+[m[32m                    if d == "Wed"[m
+[32m+[m[32m                    else 0.0[m
+[32m+[m[32m                )[m
+[32m+[m[32m                for d in WEEKDAYS[m
+[32m+[m[32m            }[m
+[32m+[m[32m            conn.execute([m
+[32m+[m[32m                """[m
+[32m+[m[32m                INSERT INTO telemetry_state ([m
+[32m+[m[32m                    user_id, current_weight_g, bottle_present, bottle_baseline_g,[m
+[32m+[m[32m                    total_consumed_ml, sip_count, refill_count, alert_message,[m
+[32m+[m[32m                    last_event_json, history_json, weekly_json[m
+[32m+[m[32m                ) VALUES (?, 0.0, 0, 0.0, 0.0, 0, 0, NULL, NULL, ?, ?)[m
+[32m+[m[32m                """,[m
+[32m+[m[32m                (uid, json.dumps([]), json.dumps(default_weekly)),[m
+[32m+[m[32m            )[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef login_required(view_fn):[m
+[32m+[m[32m    @wraps(view_fn)[m
+[32m+[m[32m    def wrapped(*args, **kwargs):[m
+[32m+[m[32m        if not session.get("user_id"):[m
+[32m+[m[32m            if request.path.startswith("/api/"):[m
+[32m+[m[32m                return jsonify({"error": "Authentication required"}), 401[m
+[32m+[m[32m            return redirect(url_for("login_page"))
