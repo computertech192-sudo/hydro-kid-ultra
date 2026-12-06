@@ -503,7 +503,6 @@ def api_settings():
 
 init_db()
 
-init_db()
 
 if __name__ == "__main__":
     init_db()
