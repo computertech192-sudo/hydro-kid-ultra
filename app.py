@@ -509,6 +509,8 @@ def api_settings():
 
 from pwa import register_pwa
 register_pwa(app)
+from push import register_push
+register_push(app, login_required)
 
 init_db()
 

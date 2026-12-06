@@ -1,2 +1,5 @@
 Flask
 Werkzeug
+
+pywebpush
+upstash-redis
