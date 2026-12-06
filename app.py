@@ -522,3 +522,22 @@ def login():
 @app.route("/logout")
 def logout():
     return redirect("/login")
+
+@app.route("/analytics")
+@app.route("/analytics.html")
+def analytics():
+    return send_from_directory(BASE_DIR, "analytics.html")
+
+@app.route("/settings")
+@app.route("/settings.html")
+def settings():
+    return send_from_directory(BASE_DIR, "settings.html")
+
+@app.route("/login")
+@app.route("/login.html")
+def login():
+    return send_from_directory(BASE_DIR, "login.html")
+
+@app.route("/logout")
+def logout():
+    return redirect("/login")
