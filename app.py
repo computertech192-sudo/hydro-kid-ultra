@@ -501,6 +501,9 @@ def api_settings():
     return jsonify(load_state_bundle(uid))
 
 
+from pwa import register_pwa
+register_pwa(app)
+
 init_db()
 
 

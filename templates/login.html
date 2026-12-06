@@ -87,7 +87,14 @@
     .reg-only { display: none; }
     .reg-only.show { display: block; }
   </style>
-</head>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#071929">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HydroKid">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="icon" href="/icon-192.png"></head>
 <body>
   <div class="auth-card">
     <div class="brand">
@@ -164,5 +171,6 @@
       document.getElementById("passInput").value = "hydrokid123";
     }
   </script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js"); }); }</script>
 </body>
 </html>

@@ -168,7 +168,14 @@
       .kpi-grid, .actions-row { grid-template-columns: 1fr; }
     }
   </style>
-</head>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#071929">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HydroKid">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="icon" href="/icon-192.png"></head>
 <body>
   <main class="dashboard-shell">
     <header class="header">
@@ -398,5 +405,6 @@
     fetchStatus();
     setInterval(fetchStatus, 3500);
   </script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js"); }); }</script>
 </body>
 </html>
