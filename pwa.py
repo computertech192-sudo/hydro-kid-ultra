@@ -26,7 +26,7 @@ MANIFEST = {
 }
 
 SW_JS = """
-const CACHE = "hydrokid-v1";
+const CACHE = "hydrokid-v3";
 const ASSETS = ["/icon-192.png", "/icon-512.png", "/manifest.webmanifest"];
 const OFFLINE_HTML = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#071929;color:#f1f5f9;font-family:system-ui,sans-serif;text-align:center"><div><h1>You are offline</h1><p>Reconnect to see your live hydration data.</p></div></body></html>';
 
@@ -49,12 +49,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.pathname.startsWith("/api/")) return;
-  if (req.mode === "navigate") {
-    e.respondWith(
-      fetch(req).catch(() => new Response(OFFLINE_HTML, { headers: { "Content-Type": "text/html" } }))
-    );
-    return;
-  }
+  if (req.mode === "navigate") return;
   if (ASSETS.includes(url.pathname)) {
     e.respondWith(caches.match(req).then((r) => r || fetch(req)));
   }

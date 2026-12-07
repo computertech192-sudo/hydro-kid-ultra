@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 *.db
 .vercel/
+
+esp32_firmware/secrets.h

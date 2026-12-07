@@ -507,6 +507,12 @@ def api_settings():
     return jsonify(load_state_bundle(uid))
 
 
+@app.route("/demo")
+@login_required
+def demo_page():
+    return render_template("demo.html")
+
+
 from pwa import register_pwa
 register_pwa(app)
 from push import register_push
