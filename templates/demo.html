@@ -8,83 +8,52 @@
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#0b2f45,#050a12 60%);
        color:#e2e8f0;font-family:system-ui,Segoe UI,sans-serif}
-  .wrap{display:grid;grid-template-columns:300px minmax(0,1fr) 300px;gap:16px;padding:16px;min-height:100vh}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:16px;min-height:100vh}
   .panel{background:#0f1726;border:1px solid #1e293b;border-radius:20px;padding:20px;overflow:auto}
   h2{margin:0 0 6px;font-size:20px}
-  h3{margin:18px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8}
-  p,li{font-size:13.5px;line-height:1.55;color:#cbd5e1;margin:0 0 6px}
-  ul{padding-left:18px;margin:0}
-  .tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;background:#082f49;color:#7dd3fc;margin:2px 2px 0 0}
-  .note{margin-top:14px;padding:10px 12px;border-radius:12px;background:#1c1917;border:1px solid #78350f;color:#fcd34d;font-size:12.5px}
+  h3{margin:0 0 4px;font-size:14px;color:#38bdf8}
+  p{font-size:13px;line-height:1.5;color:#cbd5e1;margin:0 0 6px}
   iframe{width:100%;height:calc(100vh - 32px);min-height:680px;border:1px solid #1e293b;border-radius:20px;background:#050a12}
   .center{min-width:0}
-  /* bottle */
-  .stage{display:flex;flex-direction:column;align-items:center;padding:18px 0 8px}
+  .stage{display:flex;flex-direction:column;align-items:center;padding:14px 0 6px}
   .bottle{display:flex;flex-direction:column;align-items:center;transition:transform .6s ease;transform-origin:50% 80%}
   .bottle.tilt{transform:rotate(-38deg)}
   .cap{width:46px;height:18px;border-radius:6px 6px 2px 2px;background:#22c55e}
   .neck{width:36px;height:14px;background:#94a3b8;border-left:2px solid #cbd5e1;border-right:2px solid #cbd5e1}
-  .body{width:120px;height:230px;border:4px solid #cbd5e1;border-radius:16px 16px 24px 24px;position:relative;
+  .body{width:120px;height:210px;border:4px solid #cbd5e1;border-radius:16px 16px 24px 24px;position:relative;
         overflow:hidden;background:#0b1220;box-shadow:inset 0 0 14px rgba(0,0,0,.6)}
   .water{position:absolute;bottom:0;width:100%;height:0;background:linear-gradient(180deg,#38bdf8,#0284c7);transition:height .8s ease}
   .label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-         font-weight:700;font-size:18px;text-shadow:0 1px 4px #000}
+         font-weight:700;font-size:18px;text-shadow:0 1px 4px #000;text-align:center}
   .label small{font-weight:400;font-size:12px}
-  .status{margin-top:12px;font-size:13px;color:#94a3b8;text-align:center;min-height:18px}
-  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .status{margin-top:10px;font-size:13px;color:#94a3b8;text-align:center;min-height:18px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   button{padding:10px;border-radius:12px;border:1px solid #334155;background:#111b2e;color:#e2e8f0;font-weight:600;cursor:pointer}
   button:hover{border-color:#38bdf8}
   button.primary{background:linear-gradient(90deg,#38bdf8,#818cf8);color:#04111f;border:0}
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:14px;text-align:center}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px;text-align:center}
   .stats div{background:#0b1220;border:1px solid #1e293b;border-radius:12px;padding:8px 4px}
   .stats b{display:block;font-size:17px;color:#34d399}
   .stats span{font-size:10.5px;color:#94a3b8}
-  @media (max-width:1100px){.wrap{grid-template-columns:1fr}iframe{height:760px}}
+  .auto{margin-top:14px;padding:12px;border-radius:14px;background:#0b1220;border:1px solid #1e293b}
+  .auto .row{display:flex;justify-content:space-between;font-size:12.5px;color:#cbd5e1;margin:6px 0}
+  .auto .row b{color:#fbbf24;font-variant-numeric:tabular-nums}
+  .auto button{width:100%;margin-top:6px;font-size:12.5px}
+  #toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-140%);transition:transform .4s ease;
+         background:#78350f;border:1px solid #f59e0b;color:#fde68a;padding:12px 18px;border-radius:14px;
+         font-weight:600;font-size:14px;z-index:20;max-width:90vw;text-align:center}
+  #toast.show{transform:translate(-50%,0)}
+  @media (max-width:900px){.wrap{grid-template-columns:1fr}iframe{height:760px}}
 </style>
 </head>
 <body>
+<div id="toast"></div>
 <div class="wrap">
 
-  <!-- LEFT: explainer -->
-  <aside class="panel">
-    <h2>HydroKid Ultra</h2>
-    <p>Smart hydration coaster with live parent alerts.</p>
-
-    <h3>The problem</h3>
-    <ul>
-      <li>Children often forget to drink water during school and study hours.</li>
-      <li>Parents cannot see how much their child actually drank.</li>
-      <li>Low water intake affects focus, mood and health.</li>
-    </ul>
-
-    <h3>Our solution</h3>
-    <ul>
-      <li>A load-cell coaster weighs the bottle continuously.</li>
-      <li>When the weight drops, the app logs a sip in millilitres.</li>
-      <li>The parent's phone gets a push notification for each sip.</li>
-      <li>Reminders appear if the child has not drunk for a while.</li>
-    </ul>
-
-    <h3>How it works</h3>
-    <ul>
-      <li>Bottle weight is sent to the Python (Flask) server.</li>
-      <li>The server detects sips, refills and the daily goal.</li>
-      <li>Web Push delivers alerts, even when the app is closed.</li>
-    </ul>
-
-    <h3>Tech</h3>
-    <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Web Push</span>
-    <span class="tag">PWA</span><span class="tag">Vercel</span><span class="tag">ESP32 + HX711</span>
-
-    <div class="note">Demo mode: the bottle on the right simulates the load-cell reading. The hardware design (ESP32 + HX711) sends the same data to the same API.</div>
-  </aside>
-
-  <!-- CENTER: existing dashboard -->
   <main class="center">
-    <iframe src="/" title="HydroKid dashboard"></iframe>
+    <iframe id="dash" src="/" title="HydroKid dashboard"></iframe>
   </main>
 
-  <!-- RIGHT: demo bottle -->
   <aside class="panel">
     <h2>Live demo bottle</h2>
     <p>Press the buttons and watch the dashboard update.</p>
@@ -113,15 +82,90 @@
       <div><b id="sSips">0</b><span>sips</span></div>
       <div><b id="sGoal">0%</b><span>of goal</span></div>
     </div>
+
+    <div class="auto">
+      <h3>Auto reminder (no parent needed)</h3>
+      <p>No sip for 1 hour: the student's device vibrates and alerts automatically.</p>
+      <div class="row"><span>Last sip</span><b id="aLast">just now</b></div>
+      <div class="row"><span>Next reminder in</span><b id="aNext">60:00</b></div>
+      <div class="row"><span>Reminders sent</span><b id="aCount">0</b></div>
+      <button id="bSkip">Skip 1 hour (demo)</button>
+      <button id="bAllow">Allow alerts on this device</button>
+    </div>
   </aside>
 </div>
 
 <script>
-const CAP = 500, SIP = 120;
-let weight = 0, present = false, busy = false;
+const CAP = 500, SIP = 120, HOUR = 3600000;
+let weight = 0, present = false, busy = false, sipCount = null, remindCount = 0;
 const $ = id => document.getElementById(id);
+const frame = $("dash");
+
+function load(k){ try{ return parseFloat(localStorage.getItem(k)) || 0; }catch(e){ return 0; } }
+function save(k,v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
+
+let lastDrink = load("hk_last_drink") || Date.now();
+let lastRemind = load("hk_last_remind");
+save("hk_last_drink", lastDrink);
 
 function say(t){ $("status").textContent = t; }
+
+function toast(t){
+  const el = $("toast"); el.textContent = t; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 6000);
+}
+
+function beep(){
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.25, 0.5].forEach(t => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+      g.gain.value = 0.15; o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.15);
+    });
+  }catch(e){}
+}
+
+function resetTimer(){
+  lastDrink = Date.now(); lastRemind = 0;
+  save("hk_last_drink", lastDrink); save("hk_last_remind", 0);
+}
+
+async function fireReminder(){
+  lastRemind = Date.now(); save("hk_last_remind", lastRemind);
+  remindCount++; $("aCount").textContent = remindCount;
+  const msg = "Hydration check! No water for over an hour. Time to take a sip.";
+  toast(msg);
+  beep();
+  if(navigator.vibrate) navigator.vibrate([300,150,300,150,600]);
+  try{
+    if("Notification" in window && Notification.permission === "granted" && navigator.serviceWorker){
+      const reg = await navigator.serviceWorker.getRegistration();
+      if(reg) reg.showNotification("HydroKid reminder", {
+        body: msg, icon: "/icon-192.png", tag: "auto-reminder", vibrate: [300,150,300,150,600]
+      });
+    }
+  }catch(e){}
+  try{
+    await fetch("/api/reminder", {method:"POST", credentials:"same-origin",
+      headers:{"Content-Type":"application/json"}, body:JSON.stringify({message: msg})});
+  }catch(e){}
+}
+
+function fmt(ms){
+  const s = Math.max(0, Math.ceil(ms/1000));
+  return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+}
+
+function tick(){
+  const now = Date.now();
+  const nextAt = lastRemind ? lastRemind + HOUR : lastDrink + HOUR;
+  const left = nextAt - now;
+  const mins = Math.floor((now - lastDrink) / 60000);
+  $("aLast").textContent = mins < 1 ? "just now" : mins + " min ago";
+  $("aNext").textContent = fmt(left);
+  if(left <= 0) fireReminder();
+}
 
 function render(d){
   weight = d.current_weight_g; present = d.bottle_present;
@@ -133,11 +177,14 @@ function render(d){
   $("sSips").textContent = d.sip_count;
   const goal = d.daily_goal_ml ? Math.round(d.total_consumed_ml / d.daily_goal_ml * 100) : 0;
   $("sGoal").textContent = Math.min(goal, 100) + "%";
+  if(sipCount !== null && d.sip_count > sipCount) resetTimer();
+  sipCount = d.sip_count;
 }
 
 async function refresh(){
   try{
     const r = await fetch("/api/status", {credentials:"same-origin"});
+    if(r.status === 401){ window.location.href = "/login"; return; }
     if(r.ok) render(await r.json());
   }catch(e){}
 }
@@ -145,28 +192,56 @@ async function refresh(){
 async function send(g){
   if(busy) return; busy = true;
   try{
-    await fetch("/api/weight", {method:"POST", credentials:"same-origin",
+    const r = await fetch("/api/weight", {method:"POST", credentials:"same-origin",
       headers:{"Content-Type":"application/json"}, body:JSON.stringify({weight_g:g})});
+    if(r.status === 401){ window.location.href = "/login"; return; }
     await refresh();
   }catch(e){ say("Could not reach the server."); }
   busy = false;
 }
 
+function guardFrame(){
+  try{
+    const path = frame.contentWindow.location.pathname;
+    if(path.indexOf("/login") === 0){ window.location.href = "/login"; return; }
+    frame.contentDocument.querySelectorAll("button").forEach(b => {
+      if(/trigger reminder/i.test(b.textContent)) b.style.display = "none";
+    });
+  }catch(e){}
+}
+frame.addEventListener("load", guardFrame);
+setInterval(guardFrame, 1500);
+
 $("bPlace").onclick  = () => { say("Full bottle placed on the coaster."); send(CAP); };
 $("bRefill").onclick = () => { say("Bottle refilled."); send(CAP); };
 $("bRemove").onclick = () => { say("Bottle lifted off the coaster."); send(0); };
-$("bSip").onclick = async () => {
+$("bSip").onclick = () => {
   if(!present){ say("Place the bottle first."); return; }
   if(weight - SIP < 20){ say("Bottle is almost empty. Refill it."); return; }
   const b = $("bottle");
   b.classList.add("tilt");
   say("Drinking...");
   setTimeout(() => b.classList.remove("tilt"), 1300);
-  setTimeout(() => { send(weight - SIP); say("Sip of " + SIP + " ml detected. Parent notified."); }, 900);
+  setTimeout(() => { send(weight - SIP); say("Sip of " + SIP + " ml detected."); }, 900);
+};
+
+$("bSkip").onclick = () => {
+  lastDrink -= HOUR; if(lastRemind) lastRemind -= HOUR;
+  save("hk_last_drink", lastDrink); save("hk_last_remind", lastRemind);
+  say("Skipped 1 hour with no sip.");
+  tick();
+};
+
+$("bAllow").onclick = async () => {
+  if(!("Notification" in window)){ say("Notifications are not supported here."); return; }
+  const p = await Notification.requestPermission();
+  say(p === "granted" ? "Device alerts allowed." : "Alerts blocked in browser settings.");
 };
 
 refresh();
 setInterval(refresh, 1500);
+setInterval(tick, 1000);
+tick();
 </script>
 </body>
 </html>

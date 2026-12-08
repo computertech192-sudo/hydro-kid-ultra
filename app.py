@@ -510,7 +510,10 @@ def api_settings():
 @app.route("/demo")
 @login_required
 def demo_page():
-    return render_template("demo.html")
+    from flask import make_response
+    resp = make_response(render_template("demo.html"))
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
 
 
 from pwa import register_pwa
