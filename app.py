@@ -222,7 +222,7 @@ def append_event(conn, user_id, event_type, message):
 @app.route("/login", methods=["GET", "POST"])
 def login_page():
     if session.get("user_id"):
-        return redirect(url_for("dashboard_page"))
+        return redirect(url_for("demo_page"))
 
     error = None
     mode = request.form.get("mode", "login") if request.method == "POST" else "login"
@@ -276,7 +276,7 @@ def login_page():
                             conn, uid, "ACCOUNT", f"Profile created for {full_name}"
                         )
                     session["user_id"] = uid
-                    return redirect(url_for("dashboard_page"))
+                    return redirect(url_for("demo_page"))
                 except sqlite3.IntegrityError:
                     error = "An account with that email already exists."
         else:
@@ -286,7 +286,7 @@ def login_page():
                 ).fetchone()
             if user and check_password_hash(user["password_hash"], password):
                 session["user_id"] = user["id"]
-                return redirect(url_for("dashboard_page"))
+                return redirect(url_for("demo_page"))
             error = "Invalid email or password."
 
     return render_template("login.html", error=error, mode=mode)
