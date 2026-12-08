@@ -13,3 +13,12 @@ __pycache__/
 main.py
 hx711.py
 calibrate.py
+
+esp32_firmware/secrets.h
+hydrokid.db
+*.bin
+__pycache__/
+*.pyc
+main.py
+hx711.py
+calibrate.py
