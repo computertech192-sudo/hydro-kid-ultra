@@ -204,9 +204,6 @@ function guardFrame(){
   try{
     const path = frame.contentWindow.location.pathname;
     if(path.indexOf("/login") === 0){ window.location.href = "/login"; return; }
-    frame.contentDocument.querySelectorAll("button").forEach(b => {
-      if(/trigger reminder/i.test(b.textContent)) b.style.display = "none";
-    });
   }catch(e){}
 }
 frame.addEventListener("load", guardFrame);
